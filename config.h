@@ -62,6 +62,7 @@ static const int lockfullscreen = 1; /* 1 will force focus on the fullscreen win
 
 #define FORCE_VSPLIT 1  /* nrowgrid layout: force two clients to always split vertically */
 #include "vanitygaps.c"
+#include "movestack.c"
 
 static const Layout layouts[] = {
 	/* symbol     arrange function */
@@ -96,6 +97,10 @@ static const char *rofi[]          = { "rofi", "-show", "drun", NULL };
 
 static Keychord *keychords[] = {
     /* key count, modifier/key sequence,            function,        argument */
+
+    /* SPOSTAMENTO FISICO DELLE FINESTRE (Vim Style + Shift) */
+    &((Keychord){1, {{MODKEY|ShiftMask, XK_h}},      movestack,      {.i = -1 } }),
+    &((Keychord){1, {{MODKEY|ShiftMask, XK_l}},      movestack,      {.i = +1 } }),
 
     &((Keychord){1, {{MODKEY, XK_d}},               spawn,          {.v = dmenucmd } }),
     &((Keychord){1, {{MODKEY, XK_Return}},          spawn,          {.v = termcmd } }),
